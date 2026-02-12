@@ -301,7 +301,8 @@ create_image_iso() {
 			done
 			iso_opts="$iso_opts -no-emul-boot -eltorito-boot boot/merged.img"
 		fi
-		xorrisofs \
+		xorriso \
+			-as mkisofs \
 			-quiet \
 			-output ${ISO} \
 			-full-iso9660-filenames \
@@ -313,6 +314,7 @@ create_image_iso() {
 			$_efiboot \
 			-follow-links \
 			${iso_opts} \
+			-iso-level 3 \
 			${DESTDIR}
 	fi
 }
